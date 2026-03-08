@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Home · Book Recommender</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Base Styles */
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding-bottom: 2rem;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar-black {
+            background-color: #000000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            padding: 0.8rem 1rem;
+            border-bottom: 3px solid #ffffff;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-brand-custom {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand-custom i {
+            color: #cccccc;
+            font-size: 1.8rem;
+        }
+
+        .nav-links-custom {
+            display: flex;
+            gap: 0.8rem;
+            margin-left: auto;
+            align-items: center;
+            margin-bottom: 0;
+            padding-left: 0;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav-links-custom li {
+            list-style: none;
+        }
+
+        .nav-links-custom a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #000000;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #666666;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links-custom a i {
+            font-size: 0.9rem;
+        }
+
+        .nav-links-custom a:hover {
+            background: #dddddd;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+
+        .nav-links-custom a.active {
+            background: #000000;
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .nav-links-custom a.active i {
+            color: #ffffff;
+        }
+
+        /* Page Title */
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #000000;
+            margin: 1.5rem 0 1rem 0;
+            border-left: 6px solid #444444;
+            padding-left: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-title i {
+            color: #555555;
+            margin-right: 0.8rem;
+            font-size: 2rem;
+        }
+
+        /* Book Card Styles - matching recommend page exactly */
+        .book-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 2px solid #cccccc;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.15);
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            border-color: #000000;
+            box-shadow: 0 18px 30px -12px #000000;
+        }
+
+        .card-img-top {
+            padding: 1rem;
+            object-fit: contain;
+            height: 200px;
+            background: #f5f5f5;
+            border-bottom: 2px dashed #cccccc;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            font-size: 1rem;
+            color: #333333;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid #888888;
+            padding-left: 10px;
+            font-style: italic;
+        }
+
+        /* Vote Rating Styles - adapted from recommend page */
+        .vote-rating {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 2px dashed #888888;
+            font-weight: 600;
+            color: #000000;
+            font-size: 0.95rem;
+        }
+
+        .votes {
+            color: #222222;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .votes i {
+            color: #444444;
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            background: #d0d0d0;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #000000;
+            border: 1px solid #555555;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rating i {
+            color: #333333;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Line */
+        .contact-line {
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 2px dashed #888888;
+            padding-top: 1.5rem;
+        }
+
+        .contact-line span {
+            background: #f0f0f0;
+            color: #000000;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #333333;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+
+        /* Container Padding */
+        .container {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* Row Gutters */
+        .row {
+            margin-left: -10px;
+            margin-right: -10px;
+        }
+
+        [class*="col-"] {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        /* Book Grid Spacing */
+        .book-grid {
+            margin-top: 1.5rem;
+        }
+
+        /* ========== MEDIA QUERIES ========== */
+
+        /* Extra Small Devices (Phones, 320px and up) */
+        @media (min-width: 320px) and (max-width: 480px) {
+            .navbar-black {
+                padding: 0.6rem 0.8rem;
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            .navbar-brand-custom {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .navbar-brand-custom i {
+                font-size: 1.5rem;
+            }
+
+            .nav-links-custom {
+                width: 100%;
+                justify-content: center;
+                gap: 0.5rem;
+                margin-left: 0;
+            }
+
+            .nav-links-custom a {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.8rem;
+            }
+
+            .nav-links-custom a i {
+                font-size: 0.8rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+                margin: 1rem 0 0.8rem 0;
+                border-left-width: 4px;
+                padding-left: 0.8rem;
+            }
+
+            .page-title i {
+                font-size: 1.6rem;
+                margin-right: 0.5rem;
+            }
+
+            /* Book card mobile adjustments */
+            .book-card {
+                border-radius: 18px;
+            }
+
+            .card-img-top {
+                height: 150px;
+                padding: 0.8rem;
+            }
+
+            .card-body {
+                padding: 1rem;
+            }
+
+            .book-title {
+                font-size: 1.1rem;
+            }
+
+            .book-author {
+                font-size: 0.85rem;
+                padding-left: 8px;
+                border-left-width: 3px;
+            }
+
+            .vote-rating {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+                font-size: 0.9rem;
+            }
+
+            .rating {
+                padding: 0.25rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .contact-line span {
+                font-size: 0.85rem;
+                padding: 0.4rem 1.2rem;
+            }
+
+            .contact-line {
+                margin-top: 1.5rem;
+            }
+        }
+
+        /* Small Devices (Phones, 481px to 576px) */
+        @media (min-width: 481px) and (max-width: 576px) {
+            .navbar-black {
+                padding: 0.8rem 1rem;
+            }
+
+            .navbar-brand-custom {
+                font-size: 1.3rem;
+            }
+
+            .nav-links-custom a {
+                font-size: 0.85rem;
+                padding: 0.35rem 0.9rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .card-img-top {
+                height: 160px;
+            }
+
+            .book-title {
+                font-size: 1.2rem;
+            }
+
+            .vote-rating {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+
+        /* Medium Devices (Tablets, 577px to 768px) */
+        @media (min-width: 577px) and (max-width: 768px) {
+            .navbar-black {
+                padding: 1rem 1.2rem;
+            }
+
+            .navbar-brand-custom {
+                font-size: 1.5rem;
+            }
+
+            .nav-links-custom {
+                gap: 1rem;
+            }
+
+            .nav-links-custom a {
+                font-size: 0.95rem;
+                padding: 0.4rem 1.2rem;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .card-img-top {
+                height: 180px;
+            }
+
+            .book-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Large Devices (Desktops, 769px and up) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .navbar-black {
+                padding: 1rem 1.5rem;
+            }
+
+            .navbar-brand-custom {
+                font-size: 1.8rem;
+            }
+
+            .nav-links-custom {
+                gap: 1.5rem;
+            }
+
+            .nav-links-custom a {
+                font-size: 1.1rem;
+                padding: 0.45rem 1.3rem;
+            }
+
+            .page-title {
+                font-size: 3rem;
+            }
+
+            .card-img-top {
+                height: 200px;
+            }
+
+            .book-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Extra Large Devices (Large Desktops, 1025px and up) */
+        @media (min-width: 1025px) {
+            .navbar-black {
+                padding: 1rem 2.2rem;
+            }
+
+            .navbar-brand-custom {
+                font-size: 2rem;
+            }
+
+            .nav-links-custom {
+                gap: 2.5rem;
+            }
+
+            .nav-links-custom a {
+                font-size: 1.2rem;
+                padding: 0.5rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 3.6rem;
+            }
+
+            .card-img-top {
+                height: 220px;
+            }
+
+            .book-title {
+                font-size: 1.6rem;
+            }
+
+            .book-author {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Landscape Mode for Phones */
+        @media (max-width: 900px) and (orientation: landscape) {
+            .navbar-black {
+                padding: 0.5rem 1rem;
+            }
+
+            .navbar-brand-custom {
+                font-size: 1.2rem;
+            }
+
+            .nav-links-custom {
+                margin-top: 0;
+            }
+
+            .page-title {
+                margin: 1rem 0;
+            }
+
+            .book-grid {
+                margin-top: 1rem;
+            }
+
+            .card-img-top {
+                height: 140px;
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .book-card:hover,
+            .nav-links-custom a:hover {
+                transform: none;
+            }
+
+            .book-card:active,
+            .nav-links-custom a:active {
+                transform: scale(0.98);
+            }
+        }
+
+        /* High Resolution Screens */
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 1300px;
+            }
+
+            .page-title {
+                font-size: 4rem;
+            }
+
+            .book-card {
+                border-radius: 32px;
+            }
+
+            .card-img-top {
+                height: 260px;
+            }
+
+            .card-body {
+                padding: 1.5rem;
+            }
+
+            .book-title {
+                font-size: 1.8rem;
+            }
+
+            .book-author {
+                font-size: 1.2rem;
+            }
+
+            .rating {
+                font-size: 1rem;
+                padding: 0.4rem 1.2rem;
+            }
+        }
+
+        /* Fix for Bootstrap column gutters */
+        .g-4 {
+            --bs-gutter-y: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar - matching contact and recommend pages -->
+<nav class="navbar-black d-flex align-items-center flex-wrap">
+    <div class="navbar-brand-custom">
+        <i class="fas fa-book-open"></i>Book Buddy
+    </div>
+    <ul class="nav-links-custom">
+        <li><a href="/" class="active" aria-current="page"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="/recommend"><i class="fas fa-robot"></i> Recommend</a></li>
+        <li><a href="/contact"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+</nav>
+
+<!-- main container -->
+<div class="container">
+
+    <!-- title row -->
+    <div class="row">
+        <div class="col-12">
+            <h1 class="page-title">
+                <i class="fas fa-crown"></i> TOP 50 BOOKS
+            </h1>
+        </div>
+    </div>
+
+    <!-- book grid - exactly matching recommend page card style -->
+    <div class="row book-grid g-4">
+        {% for i in range(book_name|length) %}
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <div class="book-card">
+                <img class="card-img-top" src="{{image[i]}}" alt="{{book_name[i]}}"
+                     onerror="this.src='https://via.placeholder.com/128x200?text=No+Cover'">
+                <div class="card-body">
+                    <div class="book-title">
+                        {{ book_name[i][:40] }}{% if book_name[i]|length > 40 %}...{% endif %}
+                    </div>
+                    <div class="book-author">
+                        <i class="fas fa-pen-fancy me-1" style="font-size:0.8rem;"></i>
+                        {{ author[i] if author[i] else 'Unknown Author' }}
+                    </div>
+                    <div class="vote-rating">
+                        <span class="votes"><i class="fas fa-users"></i> {{ votes[i] }} votes</span>
+                        <span class="rating"><i class="fas fa-star"></i> {{ ratings[i] | round(1) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- footer line -->
+    <div class="contact-line">
+        <span>
+            <i class="fas fa-crown me-2"></i>
+            Great Books
+            <i class="fas fa-wand-sparkles ms-2"></i>
+        </span>
+    </div>
+
+</div>
+
+<!-- scripts -->
+<script>
+    (function() {
+        // Add active class to current nav item
+        const currentLocation = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-links-custom a');
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentLocation) {
+                link.classList.add('active');
+            }
+        });
+
+        // Image fallback
+        const images = document.querySelectorAll('.card-img-top');
+        images.forEach(img => {
+            img.addEventListener('error', function() {
+                if (!this.src.includes('placeholder')) {
+                    this.src = 'https://via.placeholder.com/128x200?text=No+Cover';
+                }
+            });
+        });
+    })();
+</script>
+
+<!-- small additional styles -->
+<style>
+    /* Image hover effect */
+    .book-card img {
+        transition: 0.2s;
+    }
+
+    .book-card:hover img {
+        transform: scale(1.02);
+    }
+
+    /* Better focus states */
+    .nav-links-custom a:focus-visible {
+        outline: 3px solid #000000;
+        outline-offset: 2px;
+    }
+
+    /* Ensure consistent author styling */
+    .book-author i {
+        color: #666666;
+    }
+
+    /* Rating badge consistency */
+    .rating {
+        line-height: 1;
+    }
+</style>
+
+</body>
+</html>

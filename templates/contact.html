@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Contact · Book Recommender</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+
+/* Base Styles */
+body{
+background-color:#ffffff;
+font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+margin:0;
+padding-bottom:2rem;
+color:#000000;
+overflow-x: hidden;
+}
+
+/* Navbar Styles */
+.navbar-black{
+background-color:#000000;
+box-shadow:0 8px 20px rgba(0,0,0,0.25);
+padding:0.8rem 1rem;
+border-bottom:3px solid #ffffff;
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.navbar-brand-custom{
+font-size:1.4rem;
+font-weight:700;
+color:#ffffff;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.navbar-brand-custom i{
+color:#cccccc;
+font-size:1.8rem;
+}
+
+.nav-links-custom{
+display:flex;
+gap:0.8rem;
+margin-left:auto;
+align-items:center;
+margin-bottom:0;
+padding-left:0;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+.nav-links-custom li{
+list-style:none;
+}
+
+.nav-links-custom a{
+text-decoration:none;
+font-weight:600;
+font-size:0.9rem;
+color:#000000;
+padding:0.4rem 1rem;
+border-radius:30px;
+background:#f0f0f0;
+display:flex;
+align-items:center;
+gap:5px;
+border:1px solid #666666;
+transition:0.2s;
+white-space:nowrap;
+}
+
+.nav-links-custom a i{
+font-size:0.9rem;
+}
+
+.nav-links-custom a:hover{
+background:#dddddd;
+transform:translateY(-2px);
+box-shadow:0 6px 14px rgba(0,0,0,0.2);
+}
+
+.nav-links-custom a.active{
+background:#000000;
+color:#ffffff;
+border-color:#ffffff;
+}
+
+.nav-links-custom a.active i{
+color:#ffffff;
+}
+
+/* Page Title */
+.page-title{
+font-size:2.2rem;
+font-weight:800;
+color:#000000;
+margin:1.5rem 0 1rem 0;
+border-left:6px solid #444444;
+padding-left:1rem;
+display:flex;
+align-items:center;
+}
+
+.page-title i{
+color:#555555;
+margin-right:0.8rem;
+font-size:2rem;
+}
+
+/* Contact Card Styles */
+.contact-card{
+background:#ffffff;
+border-radius:24px;
+border:2px solid #cccccc;
+box-shadow:0 10px 20px -8px rgba(0,0,0,0.15);
+padding:1.5rem;
+height:100%;
+transition:0.25s;
+}
+
+.contact-card:hover{
+transform:translateY(-5px);
+border-color:#000000;
+box-shadow:0 18px 30px -12px #000000;
+}
+
+.contact-icon{
+font-size:2.2rem;
+color:#444444;
+margin-bottom:1rem;
+}
+
+.contact-card h3{
+font-size:1.5rem;
+font-weight:700;
+margin-bottom:0.8rem;
+color:#000000;
+}
+
+.contact-card p{
+font-size:1rem;
+color:#333333;
+margin-bottom:0.5rem;
+line-height:1.5;
+}
+
+.contact-card .contact-detail{
+font-size:1.1rem;
+font-weight:600;
+color:#000000;
+margin-top:0.8rem;
+padding-top:0.8rem;
+border-top:2px dashed #888888;
+}
+
+/* Info Grid */
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+gap:1rem;
+margin-bottom:1.5rem;
+}
+
+.info-item{
+display:flex;
+align-items:center;
+gap:0.8rem;
+padding:0.8rem;
+background:#f5f5f5;
+border-radius:12px;
+border:1px solid #dddddd;
+}
+
+.info-item i{
+font-size:1.2rem;
+color:#444444;
+width:1.5rem;
+}
+
+.info-item span{
+font-size:0.95rem;
+color:#333333;
+}
+
+/* Social Links */
+.social-links{
+display:flex;
+gap:0.8rem;
+justify-content:center;
+margin:1.5rem 0;
+flex-wrap:wrap;
+}
+
+.social-link{
+display:flex;
+align-items:center;
+justify-content:center;
+width:2.8rem;
+height:2.8rem;
+background:#f0f0f0;
+border:2px solid #666666;
+border-radius:50%;
+color:#000000;
+font-size:1.2rem;
+transition:0.2s;
+text-decoration:none;
+}
+
+.social-link:hover{
+background:#000000;
+color:#ffffff;
+border-color:#ffffff;
+transform:translateY(-3px);
+box-shadow:0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Contact Line */
+.contact-line{
+text-align:center;
+margin-top:2rem;
+border-top:2px dashed #888888;
+padding-top:1.5rem;
+}
+
+.contact-line span{
+background:#f0f0f0;
+color:#000000;
+padding:0.5rem 1.5rem;
+border-radius:40px;
+border:1px solid #333333;
+font-size:0.95rem;
+display:inline-block;
+}
+
+/* Info Section */
+.info-section{
+background:#f9f9f9;
+border:2px solid #cccccc;
+border-radius:24px;
+padding:1.5rem;
+margin:1.5rem 0;
+}
+
+.info-section h3{
+font-size:1.5rem;
+font-weight:700;
+margin-bottom:1.2rem;
+color:#000000;
+border-left:5px solid #444444;
+padding-left:0.8rem;
+display:flex;
+align-items:center;
+}
+
+.info-section h3 i{
+margin-right:0.8rem;
+font-size:1.3rem;
+}
+
+/* Business Hours */
+.business-hours{
+display:grid;
+grid-template-columns:1fr;
+gap:0.8rem;
+}
+
+.hours-item{
+display:flex;
+justify-content:space-between;
+padding:0.7rem 1rem;
+background:#ffffff;
+border:1px solid #dddddd;
+border-radius:10px;
+font-size:0.95rem;
+}
+
+.hours-item .day{
+font-weight:600;
+color:#000000;
+}
+
+.hours-item .time{
+color:#333333;
+}
+
+/* Map Placeholder */
+.map-placeholder{
+background:#f0f0f0;
+border:2px solid #cccccc;
+border-radius:20px;
+padding:1.5rem;
+text-align:center;
+margin:1.5rem 0;
+}
+
+.map-placeholder i{
+font-size:2.5rem;
+color:#666666;
+margin-bottom:1rem;
+}
+
+.map-placeholder h4{
+font-size:1.3rem;
+margin-bottom:0.8rem;
+color:#000000;
+}
+
+.map-placeholder p{
+font-size:0.95rem;
+color:#333333;
+line-height:1.6;
+margin-bottom:0.5rem;
+}
+
+/* Lead Text */
+.lead{
+font-size:1.1rem !important;
+margin-bottom:1.5rem !important;
+}
+
+/* Container Padding */
+.container{
+padding-left: 15px;
+padding-right: 15px;
+}
+
+/* Row Gutters */
+.row{
+margin-left: -10px;
+margin-right: -10px;
+}
+
+[class*="col-"]{
+padding-left: 10px;
+padding-right: 10px;
+}
+
+/* ========== MEDIA QUERIES ========== */
+
+/* Extra Small Devices (Phones, 320px and up) */
+@media (min-width: 320px) and (max-width: 480px) {
+    .navbar-black {
+        padding: 0.6rem 0.8rem;
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .navbar-brand-custom {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar-brand-custom i {
+        font-size: 1.5rem;
+    }
+
+    .nav-links-custom {
+        width: 100%;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-left: 0;
+    }
+
+    .nav-links-custom a {
+        font-size: 0.8rem;
+        padding: 0.3rem 0.8rem;
+    }
+
+    .nav-links-custom a i {
+        font-size: 0.8rem;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+        margin: 1rem 0 0.8rem 0;
+        border-left-width: 4px;
+    }
+
+    .page-title i {
+        font-size: 1.6rem;
+        margin-right: 0.5rem;
+    }
+
+    .lead {
+        font-size: 0.95rem !important;
+    }
+
+    .contact-card {
+        padding: 1.2rem;
+    }
+
+    .contact-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .contact-card p {
+        font-size: 0.9rem;
+    }
+
+    .contact-icon {
+        font-size: 2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .info-item {
+        padding: 0.7rem;
+    }
+
+    .info-item span {
+        font-size: 0.9rem;
+    }
+
+    .info-section {
+        padding: 1.2rem;
+        margin: 1rem 0;
+    }
+
+    .info-section h3 {
+        font-size: 1.3rem;
+    }
+
+    .business-hours {
+        gap: 0.6rem;
+    }
+
+    .hours-item {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.3rem;
+    }
+
+    .hours-item .day, .hours-item .time {
+        display: block;
+    }
+
+    .social-links {
+        gap: 0.5rem;
+    }
+
+    .social-link {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1rem;
+    }
+
+    .map-placeholder {
+        padding: 1.2rem;
+    }
+
+    .map-placeholder h4 {
+        font-size: 1.2rem;
+    }
+
+    .map-placeholder p {
+        font-size: 0.9rem;
+    }
+
+    .contact-line span {
+        font-size: 0.85rem;
+        padding: 0.4rem 1.2rem;
+    }
+
+    .contact-line {
+        margin-top: 1.5rem;
+    }
+}
+
+/* Small Devices (Phones, 481px to 576px) */
+@media (min-width: 481px) and (max-width: 576px) {
+    .navbar-black {
+        padding: 0.8rem 1rem;
+    }
+
+    .navbar-brand-custom {
+        font-size: 1.3rem;
+    }
+
+    .nav-links-custom a {
+        font-size: 0.85rem;
+        padding: 0.35rem 0.9rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .contact-card {
+        padding: 1.3rem;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hours-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.3rem;
+    }
+}
+
+/* Medium Devices (Tablets, 577px to 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+    .navbar-black {
+        padding: 1rem 1.2rem;
+    }
+
+    .navbar-brand-custom {
+        font-size: 1.5rem;
+    }
+
+    .nav-links-custom {
+        gap: 1rem;
+    }
+
+    .nav-links-custom a {
+        font-size: 0.95rem;
+        padding: 0.4rem 1.2rem;
+    }
+
+    .page-title {
+        font-size: 2.2rem;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large Devices (Desktops, 769px and up) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .navbar-black {
+        padding: 1rem 1.5rem;
+    }
+
+    .navbar-brand-custom {
+        font-size: 1.8rem;
+    }
+
+    .nav-links-custom {
+        gap: 1.5rem;
+    }
+
+    .nav-links-custom a {
+        font-size: 1.1rem;
+        padding: 0.45rem 1.3rem;
+    }
+
+    .page-title {
+        font-size: 3rem;
+    }
+}
+
+/* Extra Large Devices (Large Desktops, 1025px and up) */
+@media (min-width: 1025px) {
+    .navbar-black {
+        padding: 1rem 2.2rem;
+    }
+
+    .navbar-brand-custom {
+        font-size: 2rem;
+    }
+
+    .nav-links-custom {
+        gap: 2.5rem;
+    }
+
+    .nav-links-custom a {
+        font-size: 1.2rem;
+        padding: 0.5rem 1.5rem;
+    }
+
+    .page-title {
+        font-size: 3.6rem;
+    }
+
+    .business-hours {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Landscape Mode for Phones */
+@media (max-width: 900px) and (orientation: landscape) {
+    .navbar-black {
+        padding: 0.5rem 1rem;
+    }
+
+    .navbar-brand-custom {
+        font-size: 1.2rem;
+    }
+
+    .nav-links-custom {
+        margin-top: 0;
+    }
+
+    .page-title {
+        margin: 1rem 0;
+    }
+
+    .row {
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-card {
+        padding: 1rem;
+    }
+
+    .contact-icon {
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-card h3 {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .contact-card:hover,
+    .social-link:hover,
+    .nav-links-custom a:hover {
+        transform: none;
+    }
+
+    .contact-card:active,
+    .social-link:active,
+    .nav-links-custom a:active {
+        transform: scale(0.98);
+    }
+}
+
+/* High Resolution Screens */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1300px;
+    }
+
+    .page-title {
+        font-size: 4rem;
+    }
+
+    .contact-card {
+        padding: 3rem;
+    }
+
+    .contact-card h3 {
+        font-size: 2.2rem;
+    }
+
+    .contact-card p {
+        font-size: 1.3rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar-black d-flex align-items-center flex-wrap">
+
+<div class="navbar-brand-custom">
+<i class="fas fa-book-open"></i>Book Buddy
+</div>
+
+<ul class="nav-links-custom">
+<li><a href="/" class="nav-link-home"><i class="fas fa-home"></i> Home</a></li>
+<li><a href="/recommend" class="nav-link-recommend"><i class="fas fa-robot"></i> Recommend</a></li>
+<li><a href="/contact" class="active" aria-current="page"><i class="fas fa-envelope"></i> Contact</a></li>
+</ul>
+
+</nav>
+
+<div class="container">
+
+<!-- Title Row -->
+<div class="row">
+<div class="col-12">
+<h1 class="page-title">
+<i class="fas fa-address-card"></i> Contact Information
+</h1>
+<p class="lead mb-4" style="color:#333333; font-size:1.3rem; border-bottom:2px solid #eeeeee; padding-bottom:1rem;">
+<i class="fas fa-info-circle me-2"></i> Get in touch with us for any queries about book recommendations
+</p>
+</div>
+</div>
+
+<!-- Contact Cards Row -->
+<div class="row g-4">
+<div class="col-md-4">
+<div class="contact-card text-center">
+<i class="fas fa-map-pin contact-icon"></i>
+<h3>Our Location</h3>
+<p>BookBuddy<br>Reading City, Ahmedabad<br>Gujarat</p>
+<div class="contact-detail">
+<i class="fas fa-location-dot me-2"></i> Main Branch
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="contact-card text-center">
+<i class="fas fa-phone contact-icon"></i>
+<h3>Phone Numbers</h3>
+<p><strong>Main Office:</strong> <a href="tel:+8160537666" style="color:#333333; text-decoration:none;">+91 81605 37666</a><br>
+<strong>Support:</strong> <a href="tel:+8160537666" style="color:#333333; text-decoration:none;">+91 81605 63566</a><br>
+<strong>Fax:</strong>1800-550-2244</p>
+<div class="contact-detail">
+<i class="fas fa-clock me-2"></i> Mon-Fri: 9am-6pm
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="contact-card text-center">
+<i class="fas fa-envelope contact-icon"></i>
+<h3>Email Addresses</h3>
+<p><strong>General:</strong> <a href="mailto:testingsite080@gmail.com" style="color:#333333; text-decoration:none;">infobookrecommender@gmail.com</a><br>
+<strong>Support:</strong> <a href="mailto:testingsite080@gmail.com" style="color:#333333; text-decoration:none;">helpbookrecommender@gmail.com</a><br>
+<strong>Business:</strong> <a href="mailto:testingsite080@gmail.com" style="color:#333333; text-decoration:none;">bizbookrecommender@gmail.com</a></p>
+<div class="contact-detail">
+<i class="fas fa-reply-all me-2"></i> Reply within 24hrs
+</div>
+</div>
+</div>
+</div>
+
+<!-- Business Hours Section -->
+<div class="row mt-4">
+<div class="col-12">
+<div class="info-section">
+<h3><i class="fas fa-clock me-3"></i>Timing</h3>
+<div class="business-hours">
+<div class="hours-item">
+<span class="day">Monday - Friday</span>
+<span class="time">9:00 AM - 6:00 PM</span>
+</div>
+<div class="hours-item">
+<span class="day">Saturday</span>
+<span class="time">10:00 AM - 4:00 PM</span>
+</div>
+<div class="hours-item">
+<span class="day">Sunday</span>
+<span class="time">Closed</span>
+</div>
+<div class="hours-item">
+<span class="day">Holidays</span>
+<span class="time">10:00 AM - 2:00 PM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Additional Information Grid -->
+<div class="row mt-4">
+<div class="col-12">
+<div class="info-section">
+<h3><i class="fas fa-info-circle me-3"></i>Quick Information</h3>
+<div class="info-grid">
+<div class="info-item">
+<i class="fas fa-tachometer-alt"></i>
+<span>Response Time: Within 24 hours</span>
+</div>
+<div class="info-item">
+<i class="fas fa-globe-americas"></i>
+<span>Serving Readers Worldwide</span>
+</div>
+<div class="info-item">
+<i class="fas fa-book"></i>
+<span>2,000,000+ Books</span>
+</div>
+<div class="info-item">
+<i class="fas fa-users"></i>
+<span>1,500,000+ Happy Readers</span>
+</div>
+<div class="info-item">
+<i class="fas fa-calendar-alt"></i>
+<span>Established 2025</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Social Links -->
+<div class="social-links">
+<a href="https://www.facebook.com/share/1DWxiPSerx/" class="social-link" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+<a href="https://www.instagram.com/meetmakwana39?igsh=NzJyNDFiM2wyZjN2" class="social-link" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+<a href="https://www.linkedin.com/in/priyanka-makawana" class="social-link" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+<a href="https://github.com/priyanka301005" class="social-link" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+</div>
+
+<!-- Map Placeholder (Information Only) -->
+<div class="map-placeholder">
+<i class="fas fa-map-location-dot"></i>
+<h4>Find Us Here</h4>
+<p>
+<i class="fas fa-map-pin me-2"></i>BookBuddy, Reading City, Ahmedabad, Gujarat<br>
+<i class="fas fa-car me-2"></i>Free parking available<br>
+<i class="fas fa-train me-2"></i>2 minutes walk from Central Station
+</p>
+</div>
+
+<!-- Footer Line -->
+<div class="contact-line">
+<span>
+<i class="fas fa-crown me-2"></i>
+Connect With Us
+<i class="fas fa-wand-sparkles ms-2"></i>
+</span>
+</div>
+
+</div>
+
+<script>
+// Add active class to current nav item
+document.addEventListener('DOMContentLoaded', function() {
+const currentLocation = window.location.pathname;
+const navLinks = document.querySelectorAll('.nav-links-custom a');
+navLinks.forEach(link => {
+if(link.getAttribute('href') === currentLocation) {
+link.classList.add('active');
+}
+});
+});
+</script>
+
+<!-- Add this small style to ensure email and phone links match the design -->
+<style>
+.contact-card a:hover {
+    text-decoration: underline !important;
+    color: #000000 !important;
+}
+.social-link[target="_blank"] {
+    cursor: pointer;
+}
+</style>
+
+</body>
+</html>
